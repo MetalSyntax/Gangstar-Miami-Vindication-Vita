@@ -8,6 +8,7 @@
  */
 
 #include "utils/glutil.h"
+#include "vita_menu.h"
 
 #include "reimpl/gl.h"
 #include "utils/utils.h"
@@ -93,7 +94,7 @@ void gl_init() {
     // the pool is undersized from the start. The old 4X MSAA stays off:
     // every vglSwapBuffers() paid a multisample resolve -- pure overhead --
     // and MSAA + the FBO OES path this engine uses is risky in vitaGL.
-    vglInitExtended(0, 960, 544, 8 * 1024 * 1024, SCE_GXM_MULTISAMPLE_NONE);
+    vglInitExtended(0, 960, 544, 8 * 1024 * 1024, vita_menu_msaa_mode());
 }
 
 void gl_swap() {

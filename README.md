@@ -95,7 +95,9 @@ an all-black screen, a circular-pool GPU stall that dragged it to about 9 FPS, a
   | Square | Take cover | — |
   | L / R triggers | — | Brake / Accelerate |
   | D-Pad / Left stick | Move (analog drag) | Steer the wheel (rim-grab gesture) |
-  | Start | Pause menu | Pause menu |
+  | Start | Pause menu |
+| L + R | Show the hidden touch buttons at full opacity |
+| SELECT + START | Extras configuration menu | Open in-game port options, controls, shaders, and utilities | Pause menu |
   | L+R held | Show the hidden touch buttons (100%) | Same |
 
 - **Hidden touch buttons**: the on-screen virtual buttons, wheel and stick are hidden every frame (draw-skipped, about 1%
@@ -151,7 +153,8 @@ an all-black screen, a circular-pool GPU stall that dragged it to about 9 FPS, a
 | Physical buttons | ✅ | Attack, accelerate, brake, enter car, cover, sprint (user-tested). |
 | Analog sticks / camera | ✅ | Steering wheel via D-Pad / stick fixed (user-tested, log 061). |
 | Touch screen | ✅ | Front touchscreen mapped to the engine's multi-touch slots. |
-| Button remapping / port menu | ❌ | Not implemented. |
+- **SELECT + START Extras Menu (`menu-extras-vita`)**: In-game configuration menu with remappable controls, virtual buttons toggle, rear touch L2/R2/L3/R3 toggles, aspect ratio (`16:9` full default for 960x480), MSAA, CRT/LCD/Sharpen shader overlays, 30/60 FPS limit, FPS counter, power profile selector, GitHub update check, and issue QR code reporting.
+- **Localized LiveArea Manual (`extras/manual/`)**: User manual pages integrated into the LiveArea screen.
 | Save data | 🧪 | Save slots in `saves/` (created at runtime); <!-- TODO: confirm persistence -->. |
 | Native trophies | ❌ | Not documented in this repo. |
 | Languages | ❔ <!-- TODO --> | Not documented in this repo. |
@@ -160,6 +163,18 @@ an all-black screen, a circular-pool GPU stall that dragged it to about 9 FPS, a
 | PS TV | 🧪 | Same VPK; not tested on PS TV. |
 
 Legend: `✅ Working (verified on console) · 🧪 Implemented, not yet verified on console · 🟡 Partial · ❌ Not working · ➖ Not applicable · ❔ Not documented yet`
+
+---
+
+## ⚙️ SELECT + START Extras Menu (`menu-extras-vita`)
+
+Pressing **SELECT + START** during gameplay opens the in-game extras menu (`menu-extras-vita`), allowing you to configure:
+- **Controls & Remapping**: Customize button mappings and behaviors.
+- **Virtual Buttons & Rear Touch**: Toggle on-screen virtual buttons and assign rear touch zones (L2/R2/L3/R3).
+- **Aspect Ratio**: Configure display scaling (16:9 full default for the engine's 960x480 native resolution).
+- **Graphics & Shaders**: Adjust MSAA levels and toggle CRT, LCD, or Sharpen shader overlays.
+- **Performance & Display**: Toggle 30/60 FPS cap, show/hide the FPS counter, and select the CPU/GPU power profile.
+- **Online Utilities**: Check for updates via GitHub releases and generate QR codes for reporting issues.
 
 ---
 
@@ -176,6 +191,8 @@ The same controls, in the table above (Touch and physical input). Hold **L+R** t
 | L / R | Brake / Accelerate (in vehicles) |
 | D-Pad / Left stick | Move, or steer the wheel |
 | Start | Pause menu |
+| L + R | Show the hidden touch buttons at full opacity |
+| SELECT + START | Extras configuration menu | Open in-game port options, controls, shaders, and utilities |
 | L + R | Show the hidden touch buttons at full opacity |
 
 ---
@@ -254,8 +271,7 @@ For day-to-day development (build, deploy and crash-dump parsing), use **psvita-
 
 - `source/`: native C/C++ loader (lifecycle, GLES rendering, audio, video, input, JNI resource loader).
 - `lib/`: auxiliary libraries (`so_util`, `falso_jni`, `libc_bridge`, `fios`, `vitaGL`, `vitashark`, `sha1`).
-- `extras/`: LiveArea assets (`icon0.png`, `bg0.png`, `pic0.png`, `startup.png`, `template.xml`), plus `cpuinfo` / `meminfo`
-  and debug scripts.
+- `extras/`: LiveArea assets (`icon0.png`, `bg0.png`, `pic0.png`, `startup.png`, `template.xml`), localized manual pages (`extras/manual/`), plus `cpuinfo` / `meminfo` and debug scripts.
 - `PORTING_PLAN.md`: living plan: confirmed engine findings, JNI export table, checklist.
 - `port_progress.md`: bug-by-bug diagnosis log, one confirmed bug at a time.
 - `RELEASES.md`: test-build release notes: what each alpha proves on hardware, all known performance / graphics / FPS

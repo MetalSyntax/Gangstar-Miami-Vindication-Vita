@@ -103,6 +103,7 @@ int main() {
     // Fase 62 (paso 5): resolve the engine's perf struct early; the values
     // are applied after Gangster2_nativeInit() below (see perf_lod.h).
     perf_lod_init();
+    port_menu_init();
 
     gl_init();
     l_checkpoint(3, "main: gl_init() done");
@@ -151,9 +152,6 @@ int main() {
     // ...Ext/Ext2 readers (log 069: stick still dead with only Ext). Set both.
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG_WIDE);
     sceCtrlSetSamplingModeExt(SCE_CTRL_MODE_ANALOG_WIDE);
-    // Fase 65: SELECT+START options menu (remap, touch controls, fps cap,
-    // draw distance, aspect, rear touch) -- loads port_menu.txt and applies.
-    port_menu_init();
 
     int touchSlotHwId[MAX_TOUCH_SLOTS] = {-1, -1, -1, -1, -1};
     int touchLastX[MAX_TOUCH_SLOTS] = {-1, -1, -1, -1, -1};
@@ -216,7 +214,8 @@ int main() {
             oldButtons = pad.buttons; // no stray rising edges on close
             port_menu_draw();
             sceKernelPowerTick(SCE_KERNEL_POWER_TICK_DEFAULT);
-            gl_swap();
+            port_menu_render_overlays();
+        gl_swap();
             continue;
         }
 
@@ -360,6 +359,7 @@ int main() {
                 last_beat_frame = frame_no;
             }
         }
+        port_menu_render_overlays();
         gl_swap();
 
         // TEMP triage (black screen with live draws, 2026-09-06): one BMP of
